@@ -4,9 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.eclipsoft.consulta-comprobantes-sri</groupId>
+    <groupId>com.eclipsoft</groupId>
     <artifactId>consulta-comprobantes-sri</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
+    <name>consulta-comprobantes-sri</name>
+    <description>Consulta de comprobantes electrónicos autorizados por el SRI (Ecuador) mediante la clave de acceso.</description>
+    <url>https://github.com/eclipsoft/consulta-comprobantes-sri</url>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

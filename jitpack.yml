@@ -1,0 +1,5 @@
+# JitPack compila con Java 8 por defecto; esta librería requiere Java 21.
+jdk:
+  - openjdk21
+install:
+  - mvn -B -ntp install -DskipTests
