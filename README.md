@@ -1,5 +1,8 @@
 # consulta-comprobantes-sri
 
+[![JitPack](https://jitpack.io/v/eclipsoft/consulta-comprobantes-sri.svg)](https://jitpack.io/#eclipsoft/consulta-comprobantes-sri)
+[![Javadoc](https://img.shields.io/badge/javadoc-1.0.2-blue)](https://jitpack.io/com/github/eclipsoft/consulta-comprobantes-sri/1.0.2/javadoc/)
+
 Librería Java para consultar comprobantes electrónicos autorizados por el SRI (Ecuador)
 a partir de su **clave de acceso**, usando el servicio SOAP `AutorizacionComprobantesOffline`.
 
@@ -27,7 +30,7 @@ La librería se publica con [JitPack](https://jitpack.io). Agrega el repositorio
     <dependency>
         <groupId>com.github.eclipsoft</groupId>
         <artifactId>consulta-comprobantes-sri</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
     </dependency>
 </dependencies>
 ```

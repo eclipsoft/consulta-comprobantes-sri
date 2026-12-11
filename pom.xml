@@ -6,7 +6,7 @@
 
     <groupId>com.eclipsoft</groupId>
     <artifactId>consulta-comprobantes-sri</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <name>consulta-comprobantes-sri</name>
     <description>Consulta de comprobantes electrónicos autorizados por el SRI (Ecuador) mediante la clave de acceso.</description>
     <url>https://github.com/eclipsoft/consulta-comprobantes-sri</url>
@@ -32,6 +32,29 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+            </plugin>
+            <!-- Genera el -javadoc.jar; JitPack lo publica en .../<versión>/javadoc/ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <!-- Solo la API pública: ni el paquete interno ni la clase de prueba Main -->
+                    <excludePackageNames>*.internal:*.internal.*</excludePackageNames>
+                    <sourceFileExcludes>
+                        <sourceFileExclude>**/consultacomprobantessri/Main.java</sourceFileExclude>
+                    </sourceFileExcludes>
+                    <doclint>all,-missing</doclint>
+                    <locale>es</locale>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
