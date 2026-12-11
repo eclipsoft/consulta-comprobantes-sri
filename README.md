@@ -27,7 +27,7 @@ La librería se publica con [JitPack](https://jitpack.io). Agrega el repositorio
     <dependency>
         <groupId>com.github.eclipsoft</groupId>
         <artifactId>consulta-comprobantes-sri</artifactId>
-        <version>v1.0.0</version>
+        <version>1.0.1</version>
     </dependency>
 </dependencies>
 ```

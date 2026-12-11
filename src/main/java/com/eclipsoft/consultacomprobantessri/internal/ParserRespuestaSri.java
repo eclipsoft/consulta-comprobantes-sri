@@ -6,8 +6,10 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.xml.sax.ErrorHandler;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -27,6 +29,28 @@ import java.util.Objects;
 public class ParserRespuestaSri {
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+
+    /**
+     * El ErrorHandler por defecto imprime "[Fatal Error] ..." en System.err antes de lanzar la excepción.
+     * Una librería no debe escribir en la consola de quien la usa: los errores solo se propagan,
+     * y parseXml los convierte en SriException.
+     */
+    private static final ErrorHandler ERRORES_COMO_EXCEPCION = new ErrorHandler() {
+        @Override
+        public void warning(SAXParseException e) {
+            // Las advertencias no impiden leer el documento.
+        }
+
+        @Override
+        public void error(SAXParseException e) throws SAXException {
+            throw e;
+        }
+
+        @Override
+        public void fatalError(SAXParseException e) throws SAXException {
+            throw e;
+        }
+    };
 
     private ParserRespuestaSri() {
     }
@@ -53,6 +77,7 @@ public class ParserRespuestaSri {
             dbf.setExpandEntityReferences(false);
 
             var documentBuilder = dbf.newDocumentBuilder();
+            documentBuilder.setErrorHandler(ERRORES_COMO_EXCEPCION);
             return documentBuilder.parse(new InputSource(new StringReader(Objects.requireNonNull(xml, "El XML de respuesta no puede ser nulo."))));
         } catch (SAXException | IOException | ParserConfigurationException e) {
             throw new SriException("La respuesta del SRI no es un XML válido: " + e.getMessage(), e);

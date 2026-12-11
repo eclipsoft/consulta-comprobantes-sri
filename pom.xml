@@ -6,7 +6,7 @@
 
     <groupId>com.eclipsoft</groupId>
     <artifactId>consulta-comprobantes-sri</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>consulta-comprobantes-sri</name>
     <description>Consulta de comprobantes electrónicos autorizados por el SRI (Ecuador) mediante la clave de acceso.</description>
     <url>https://github.com/eclipsoft/consulta-comprobantes-sri</url>

@@ -1,5 +1,7 @@
 # JitPack compila con Java 8 por defecto; esta librería requiere Java 21.
 jdk:
   - openjdk21
+# Se usa el Maven Wrapper (Maven 3.9.9, ver .mvn/wrapper/maven-wrapper.properties) para no
+# depender de la versión de Maven instalada en la máquina de JitPack: Surefire 3.x exige Maven 3.6.3+.
 install:
-  - mvn -B -ntp install -DskipTests
+  - ./mvnw -B -ntp install -DskipTests
