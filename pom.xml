@@ -6,7 +6,7 @@
 
     <groupId>com.eclipsoft</groupId>
     <artifactId>consulta-comprobantes-sri</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <name>consulta-comprobantes-sri</name>
     <description>Consulta de comprobantes electrónicos autorizados por el SRI (Ecuador) mediante la clave de acceso.</description>
     <url>https://github.com/eclipsoft/consulta-comprobantes-sri</url>
@@ -16,6 +16,16 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <!-- Publicación en GitHub Packages (repositorio privado de la organización).
+         El id "github" debe coincidir con el <server> de settings.xml que tiene el token. -->
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/eclipsoft/consulta-comprobantes-sri</url>
+        </repository>
+    </distributionManagement>
 
     <dependencies>
         <dependency>
@@ -33,7 +43,21 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
             </plugin>
-            <!-- Genera el -javadoc.jar; JitPack lo publica en .../<versión>/javadoc/ -->
+            <!-- Genera el -sources.jar: el IDE de quien consume la librería muestra el código fuente -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Genera el -javadoc.jar: el IDE de quien consume la librería muestra la documentación -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>

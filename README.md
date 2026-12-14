@@ -1,8 +1,5 @@
 # consulta-comprobantes-sri
 
-[![JitPack](https://jitpack.io/v/eclipsoft/consulta-comprobantes-sri.svg)](https://jitpack.io/#eclipsoft/consulta-comprobantes-sri)
-[![Javadoc](https://img.shields.io/badge/javadoc-1.0.2-blue)](https://javadoc.jitpack.io/com/github/eclipsoft/consulta-comprobantes-sri/1.0.2/javadoc/index.html)
-
 Librería Java para consultar comprobantes electrónicos autorizados por el SRI (Ecuador)
 a partir de su **clave de acceso**, usando el servicio SOAP `AutorizacionComprobantesOffline`.
 
@@ -16,24 +13,74 @@ del comprobante también queda disponible.
 
 ## Instalación
 
-La librería se publica con [JitPack](https://jitpack.io). Agrega el repositorio y la dependencia a tu `pom.xml`:
+La librería se publica en **GitHub Packages**, en el repositorio privado de la organización
+`eclipsoft`. Solo pueden descargarla las cuentas con acceso de lectura a ese repositorio.
+
+### 1. Crea un token de GitHub
+
+En GitHub, ve a *Settings → Developer settings → Personal access tokens → Tokens (classic)* y crea
+un token con el permiso **`read:packages`**. Si la organización usa SSO, autoriza el token para
+`eclipsoft` (*Configure SSO → Authorize*).
+
+GitHub Packages exige token incluso para leer: no se puede descargar de forma anónima.
+
+### 2. Configura `~/.m2/settings.xml`
+
+```xml
+<settings>
+    <servers>
+        <server>
+            <id>github-eclipsoft</id>
+            <username>TU_USUARIO_DE_GITHUB</username>
+            <password>TU_TOKEN</password>
+        </server>
+    </servers>
+</settings>
+```
+
+El token va en tu `settings.xml`, nunca en el `pom.xml` del proyecto.
+
+### 3. Agrega el repositorio y la dependencia a tu `pom.xml`
+
+El `<id>` del repositorio debe ser igual al `<id>` del `<server>` del paso anterior.
 
 ```xml
 <repositories>
     <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
+        <id>github-eclipsoft</id>
+        <url>https://maven.pkg.github.com/eclipsoft/consulta-comprobantes-sri</url>
     </repository>
 </repositories>
 
 <dependencies>
     <dependency>
-        <groupId>com.github.eclipsoft</groupId>
+        <groupId>com.eclipsoft</groupId>
         <artifactId>consulta-comprobantes-sri</artifactId>
-        <version>1.0.2</version>
+        <version>1.0.3</version>
     </dependency>
 </dependencies>
 ```
+
+Junto con la librería se publican sus `-sources.jar` y `-javadoc.jar`, así que el IDE muestra
+la documentación y el código fuente.
+
+### En CI (GitHub Actions)
+
+Un workflow de otro repositorio de `eclipsoft` puede leer el paquete con su `GITHUB_TOKEN`. Para
+eso, en la página del paquete ve a *Package settings → Manage Actions access* y agrega ese
+repositorio con rol *Read*.
+
+## Publicar una versión nueva
+
+1. Cambia `<version>` en el `pom.xml`. GitHub Packages no permite volver a publicar una versión que ya existe.
+2. Haz commit y push a `main`.
+3. Crea y sube un tag con el mismo número, sin `v`:
+   ```bash
+   git tag 1.0.4 && git push origin 1.0.4
+   ```
+
+El workflow `.github/workflows/publicar.yml` compila, ejecuta las pruebas y publica el paquete.
+Si el tag no coincide con la versión del `pom.xml`, falla sin publicar nada.
 
 ## Uso
 
